@@ -4,13 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Резюме — Богдан Тупичак</title>
+
+    <!-- 1. External CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- 2. Internal CSS -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
 </head>
 <body>
-    <header>
+    <header class="site-header">
         <h1>Богдан Тупичак</h1>
-        <p>Студент напряму «Кібербезпека» | Майбутній розробник</p>
+        <!-- 3. Inline CSS -->
+        <p style="letter-spacing: 0.5px; opacity: 0.9;">
+            Студент напряму «Кібербезпека» | Майбутній розробник
+        </p>
         <nav>
-            <ul>
+            <ul class="nav-list">
                 <li><a href="#about">Про мене</a></li>
                 <li><a href="#experience">Досвід роботи</a></li>
                 <li><a href="#education">Освіта</a></li>
@@ -20,8 +33,8 @@
         </nav>
     </header>
 
-    <main>
-        <section id="about">
+    <main class="cv-grid">
+        <section id="about" class="card full-width">
             <h2>Про мене</h2>
             <p>
                 Цілеспрямований фахівець із досвідом роботи у сфері продажу електроніки.
@@ -31,7 +44,7 @@
             </p>
         </section>
 
-        <section id="experience">
+        <section id="experience" class="card">
             <h2>Досвід роботи</h2>
             <article>
                 <h3>Консультант із продажу електроніки</h3>
@@ -44,7 +57,7 @@
             </article>
         </section>
 
-        <section id="education">
+        <section id="education" class="card">
             <h2>Освіта</h2>
             <ul>
                 <li><strong>Кібербезпека</strong> — практичне навчання (Python, SQL, Cisco Packet Tracer).</li>
@@ -52,10 +65,10 @@
             </ul>
         </section>
 
-        <section id="skills">
+        <section id="skills" class="card full-width">
             <h2>Технічні навички</h2>
             <ul>
-                <li><strong>Мови програмування:</strong> Python, SQL, HTML.</li>
+                <li><strong>Мови програмування:</strong> Python, SQL, HTML, CSS.</li>
                 <li><strong>Інструменти:</strong> Cisco Packet Tracer, Git, PyCharm.</li>
                 <li><strong>ОС:</strong> Windows, Ubuntu Linux.</li>
                 <li><strong>Мови:</strong> Українська (рідна), Англійська (робочий рівень).</li>
@@ -63,12 +76,12 @@
         </section>
     </main>
 
-    <footer id="contacts">
+    <footer id="contacts" class="site-footer">
         <h2>Контакти</h2>
-        <ul>
+        <ul class="contacts-list">
             <li>Місто: Самбір, Львівська область</li>
             <li>Email: <a href="mailto:kraix105@gmail.com">kraix105@gmail.com</a></li>
-            <li>GitHub: <a href="https://github.com/kraix" target="_blank">github.com/kraix</a></li>
+            <li>GitHub: <a href="https://github.com/Kraix47" target="_blank">github.com/Kraix47</a></li>
         </ul>
         <p>&copy; 2026 Богдан Тупичак</p>
     </footer>

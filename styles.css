@@ -1,0 +1,156 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: #1f2937;
+    background-color: #f3f4f6;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 1.35rem;
+    color: #111827;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #2563eb;
+}
+
+h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+.site-header {
+    background-color: #111827;
+    color: #ffffff;
+    padding: 32px 20px;
+    text-align: center;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-list a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* Псевдокласи :hover та :focus */
+.nav-list a:hover {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+.nav-list a:focus {
+    outline: 2px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* Grid-макет */
+.cv-grid {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Селектори ID */
+#about {
+    border-left: 5px solid #2563eb;
+}
+
+#contacts {
+    background-color: #111827;
+    color: #e5e7eb;
+    text-align: center;
+    padding: 28px 20px;
+    margin-top: 32px;
+}
+
+#contacts h2 {
+    color: #ffffff;
+    border-bottom: none;
+}
+
+.contacts-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Селектори атрибутів */
+a[target="_blank"] {
+    color: #60a5fa;
+    text-decoration: underline;
+}
+
+a[href^="mailto:"] {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+/* Медіазапит для вузьких екранів */
+@media (max-width: 768px) {
+    .cv-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-list a {
+        display: block;
+    }
+
+    .contacts-list {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
