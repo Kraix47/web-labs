@@ -73,3 +73,44 @@ themeToggleBtn.addEventListener("click", () => {
     const isDarkNow = document.body.classList.contains("dark-theme");
     applyTheme(!isDarkNow);
 });
+// 5. Відправка форми на Express-сервер (/api/feedback)
+const feedbackForm = document.getElementById("feedback-form");
+const formStatus = document.getElementById("form-status");
+
+if (feedbackForm) {
+    feedbackForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        formStatus.textContent = "Відправка...";
+
+        const formData = new FormData(feedbackForm);
+        const payload = {
+            name: formData.get("name"),
+            email: formData.get("email"),
+            phone: formData.get("phone"),
+            rating: Number(formData.get("rating")),
+            message: formData.get("message")
+        };
+
+        try {
+            const response = await fetch("/api/feedback", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                formStatus.textContent = result.message;
+                formStatus.style.color = "green";
+                feedbackForm.reset();
+            } else {
+                formStatus.textContent = result.error || "Помилка відправки.";
+                formStatus.style.color = "red";
+            }
+        } catch {
+            formStatus.textContent = "Сервер недоступний.";
+            formStatus.style.color = "red";
+        }
+    });
+}
